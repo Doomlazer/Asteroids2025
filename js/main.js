@@ -521,6 +521,7 @@ function killRoid(roid) {
         setAudioSource(3);
         let c1 = roid.hbOffset1+(roid.hbOffset2/2);
         if (mapLocations[constellation][curMapLoc].type == "boss") {
+            // debri instead of resources in worm fight to reduce collision checks
             for (let i = 0; i < 4; i++) {
                 let deb = new Debri(roid.x+c1, roid.y+c1);
                 deb.color = roid.color;
@@ -561,7 +562,7 @@ function killEnemyShip(e) {
         }
     }
 
-    ship.money += getRandomInt(1000*constellation) + 800;
+    ship.money += getRandomInt(800*constellation) + 800;
 
     setAudioSource(4);
     let noMines = enemies.filter(e => e.type == "mine");
@@ -968,48 +969,32 @@ function kDown(e) {
         }
 
         if (e.key == ' ') {
+            // buy the selected upgrade
+            let mNum = mapLocations[constellation][curMapLoc].menuNum;
             let loc = mapLocations[constellation][curMapLoc];
+            let curUpg = possibleUpgrades[loc.locationUpgrades[mNum]];
+            let cost = getUpgdCost(curUpg, mNum);
             
-            // buy
-            let depot = mapLocations[constellation][curMapLoc];
-            let cost = ship.upgrades[depot.locationUpgrades[mapLocations[constellation][curMapLoc].menuNum]] * 100 + 200;
-            if (possibleUpgrades[depot.locationUpgrades[mapLocations[constellation][curMapLoc].menuNum]] == "LZR UPGRADE") {
-                cost = (3000*ship.lzrLvl)+200;
-            }
             if (ship.money >= cost) {
-                if (
-                    possibleUpgrades[depot.locationUpgrades[mapLocations[constellation][curMapLoc].menuNum]] == "SHIELD" &&
-                    !ship.shield
-                ) {
+                if (curUpg == "SHIELD" && !ship.shield) {
                     // shield available
                     ship.money -= cost;
                     ship.shield = true;
                     setAudioSource(6);
-                } else if (
-                    possibleUpgrades[depot.locationUpgrades[mapLocations[constellation][curMapLoc].menuNum]] == "SHIELD" &&
-                    ship.shield
-                ) {
+                } else if (curUpg == "SHIELD" && ship.shield) {
                     // already has a sheild
                     return;
-                } else if (
-                    possibleUpgrades[depot.locationUpgrades[mapLocations[constellation][curMapLoc].menuNum]] == "LZR UPGRADE" &&
-                    !ship.lzrEquip
-                ) {
+                } else if (curUpg == "LZR UPGRADE" && !ship.lzrEquip) {
                     // must get a lzr in the wild to upgrade.
                     return;
-                } else if (
-                    possibleUpgrades[depot.locationUpgrades[mapLocations[constellation][curMapLoc].menuNum]] == "LZR UPGRADE" &&
-                    ship.lzrEquip
-                ) {
+                } else if (curUpg == "LZR UPGRADE" && ship.lzrEquip) {
                     // lzr upgrade
                     ship.money -= cost;
                     ship.lzrLvl ++;
                 } else {
                     ship.money -= cost;
-                    ship.upgrades[depot.locationUpgrades[mapLocations[constellation][curMapLoc].menuNum]] += 1;
-                    let lvl = ship.upgrades[depot.locationUpgrades[mapLocations[constellation][curMapLoc].menuNum]]
-                    let sel = depot.locationUpgrades[mapLocations[constellation][curMapLoc].menuNum];
-                    doUpgrade(sel, lvl);
+                    ship.upgrades[loc.locationUpgrades[mNum]] ++;
+                    doUpgrade(loc.locationUpgrades[mNum], ship.upgrades[loc.locationUpgrades[mNum]]);
                 }
             }
         }
@@ -1536,7 +1521,7 @@ function moveShip() {
                                 e.tailNumOfSeg += 1;
                             }
                             // poop mines when eating roids
-                            if (e.childSegments.length > 0) {
+                            if (e.childSegments.length > 0 && enemies.length < 10) {
                                 let s = e.childSegments[e.childSegments.length-1];
                                 let m = new mobile(s.x-40,s.y-40,"mine");
                                 m.color = '#ff9d00';
@@ -1552,7 +1537,7 @@ function moveShip() {
                             deadAsteroids = [];
                             
                             setAudioSource(4);
-                            let r = getRandomInt(3)
+                            let r = getRandomInt(2)
                             for (let i=0; i<r; i++) {
                                 // keep adding asteriods
                                 asteroids.push(new Asteroid());

@@ -359,22 +359,25 @@ function drawMap() {
     drawBG();
     drawGauges();
 
+    let cw = c.width/20;
+    let ch = c.height/20
+
     // map clear
     ctx.fillStyle = '#0F0F0F';
-    ctx.fillRect(c.width/20*0.5, c.height/20*2, c.width/20*19, c.height/20*17.5);
+    ctx.fillRect(cw*0.5, ch*2, cw*19, ch*17.5);
     ctx.fillStyle = '#000000';
-    ctx.fillRect(c.width/20*1, c.height/20*2.5, c.width/20*18, c.height/20*12.5);
+    ctx.fillRect(cw*1, ch*2.5, cw*18, ch*12.5);
     
     // map boarders
     ctx.strokeStyle = '#FFFFFF';
-    ctx.strokeRect(c.width/20*0.5, c.height/20*2, c.width/20*19, c.height/20*17.5);
-    ctx.strokeRect(c.width/20*1, c.height/20*2.5, c.width/20*18, c.height/20*12.5);
+    ctx.strokeRect(cw*0.5, ch*2, cw*19, ch*17.5);
+    ctx.strokeRect(cw*1, ch*2.5, cw*18, ch*12.5);
 
     // draw locations
     mapLocations[constellation].forEach(l => {
         let ind = mapLocations[constellation].indexOf(l);
         ctx.beginPath();
-        ctx.arc(c.width/20*l.x, c.height/20*l.y, c.width/20*0.1, 0, 2 * Math.PI);
+        ctx.arc(cw*l.x, ch*l.y, cw*0.1, 0, 2 * Math.PI);
         ctx.strokeStyle = l.color;
         archColor(l);
         ctx.stroke();
@@ -386,7 +389,7 @@ function drawMap() {
         } else {
             ctx.fillStyle = "#999999";
         }
-        ctx.fillText(l.name, c.width/20*l.x, c.height/20*l.y+(c.height/20*0.6));
+        ctx.fillText(l.name, cw*l.x, ch*l.y+(ch*0.6));
 
         // mission markers
         ctx.font = scaleFont(0.012, "Hyperspace");
@@ -408,7 +411,7 @@ function drawMap() {
                 } else if (missions[i].type == 'lzr') {
                     ctx.fillStyle = ship.lzrColor;
                 }
-                ctx.fillText("M", c.width/20*l.x-(c.width/20*0.3), c.height/20*l.y + (c.height/20*0.1));
+                ctx.fillText("M", cw*l.x-(cw*0.3), ch*l.y + (ch*0.1));
             }
         }
         ctx.font = scaleFont(0.018, "Hyperspace");
@@ -417,29 +420,29 @@ function drawMap() {
         ctx.fillStyle = l.color;
         if (curMapSel == ind) {
 
-            ctx.fillText("CONSTILATION: ", c.width/20*3, c.height/20*16)
-            ctx.fillText(constellationNames[constellation], c.width/20*6, c.height/20*16);
+            ctx.fillText("CONSTILATION: ", cw*3, ch*16)
+            ctx.fillText(constellationNames[constellation], cw*6, ch*16);
 
-            ctx.fillText("SECTOR NAME: ", c.width/20*3, c.height/20*17)
-            ctx.fillText(l.name, c.width/20*6, c.height/20*17);
+            ctx.fillText("SECTOR NAME: ", cw*3, ch*17)
+            ctx.fillText(l.name, cw*6, ch*17);
 
-            ctx.fillText("TYPE: ", c.width/20*3, c.height/20*18)
-            ctx.fillText(l.type, c.width/20*6, c.height/20*18);
+            ctx.fillText("TYPE: ", cw*3, ch*18)
+            ctx.fillText(l.type, cw*6, ch*18);
 
             if (l.type == 'sector') {
-                ctx.fillText("HOSTILE: ", c.width/20*3, c.height/20*19);
+                ctx.fillText("HOSTILE: ", cw*3, ch*19);
                 if (l.visited) {
                     if (l.isHostile) {
                         ctx.fillStyle = "#FF0000";
                     } else {
                         ctx.fillStyle = "#00FF00";
                     }
-                    ctx.fillText(l.isHostile, c.width/20*6, c.height/20*19);
+                    ctx.fillText(l.isHostile, cw*6, ch*19);
                     ctx.fillStyle = '#FFFFFF';
                 } else {
-                    ctx.fillText("???", c.width/20*6, c.height/20*19);
+                    ctx.fillText("???", cw*6, ch*19);
                 }
-                ctx.fillText("RESOURCES: ", c.width/20*11, c.height/20*16)
+                ctx.fillText("RESOURCES: ", cw*11, ch*16)
             } else if (l.type == 'trade') {
                 // draw known resource prices
                 if (l.visited) {
@@ -448,93 +451,99 @@ function drawMap() {
                     for (let i = 0; i < resourceNames.length; i++) {
                         let o = (i > 3) ? 4.5 : 0;
                         ctx.fillStyle = resourceColor[i]
-                        ctx.fillText(resourceNames[i], c.width/20*(10.5+o), c.height/20*16+(c.height/20*0.8*(i%4)));
+                        ctx.fillText(resourceNames[i], cw*(10.5+o), ch*16+(ch*0.8*(i%4)));
 
                         // sell price
                         ctx.fillStyle = '#FF0000';
-                        ctx.fillText(Math.floor(l.priceList[i]*0.85), c.width/20*(12.75+o), c.height/20*16+(c.height/20*0.8*(i%4)));
+                        ctx.fillText(Math.floor(l.priceList[i]*0.85), cw*(12.75+o), ch*16+(ch*0.8*(i%4)));
                         // buy price
                         ctx.fillStyle = '#00FF00';
-                        ctx.fillText(l.priceList[i], c.width/20*(13.25+o), c.height/20*16+(c.height/20*0.8*(i%4)));
+                        ctx.fillText(l.priceList[i], cw*(13.25+o), ch*16+(ch*0.8*(i%4)));
 
                         // owned
                         ctx.fillStyle = '#FFFFFF';
-                        ctx.fillText(ship.storage[i], c.width/20*(14+o), c.height/20*16+(c.height/20*0.8*(i%4)));
+                        ctx.fillText(ship.storage[i], cw*(14+o), ch*16+(ch*0.8*(i%4)));
                     }
                 } else {
-                    ctx.fillText("RESOURCES: ", c.width/20*11, c.height/20*16);
+                    ctx.fillText("RESOURCES: ", cw*11, ch*16);
                 }
             } else if (l.type == 'warp') {
-                ctx.fillText("AVAIL.DEST.:", c.width/20*11, c.height/20*16);
+                ctx.fillText("AVAIL.DEST.:", cw*11, ch*16);
             } else if (l.type == 'upgrade') {
-                ctx.fillText("UPGRADES: ", c.width/20*11, c.height/20*16)
+                ctx.fillText("UPGRADES: ", cw*11, ch*16)
             } else if (l.type == 'fuel') {
-                ctx.fillText("FUEL PRICE: ", c.width/20*11, c.height/20*16)
+                ctx.fillText("FUEL PRICE: ", cw*11, ch*16)
             }
             let r;
             if (l.visited) {
                 if (l.type == 'sector') {
                     for (let i = 0; i < l.resources.length; i++) {
                         ctx.fillStyle = resourceColor[l.resources[i]];
-                        ctx.fillText(resourceNames[l.resources[i]], c.width/20*13.5, c.height/20*16+(c.height/20*i));
+                        ctx.fillText(resourceNames[l.resources[i]], cw*13.5, ch*16+(ch*i));
                     }
                 } else if (l.type == 'upgrade') {
                     for (let i = 0; i < l.locationUpgrades.length; i++) {
-                        ctx.fillText(possibleUpgrades[l.locationUpgrades[i]], c.width/20*13, c.height/20*16+(c.height/20*i));
-                        
-                        let depot = mapLocations[constellation][2];
-                        if (possibleUpgrades[l.locationUpgrades[i]] == "LZR UPGRADE") {
+                        let name = possibleUpgrades[l.locationUpgrades[i]]
+                        ctx.fillText(name, cw*13, ch*16+(ch*i));
+            
+                        //let depot = mapLocations[constellation][2];
+                        if (name == "LZR UPGRADE") {
                             if (ship.lzrEquip) {
                                 // curr upgrade level
-                                ctx.fillText(ship.lzrLvl, c.width/20*17.5, c.height/20*16+(c.height/20*i));
+                                ctx.fillText(ship.lzrLvl, cw*17.5, ch*16+(ch*i));
                                 // upgrade price
-                                ctx.fillText((3000*ship.lzrLvl)+200, c.width/20*18.25, c.height/20*16+(c.height/20*i));
+                                ctx.fillText(getUpgdCost(name, i), cw*18.25, ch*16+(ch*i));
                             } else {
-                                ctx.fillText("UNAVAIL.", c.width/20*17.5, c.height/20*16+(c.height/20*i));
+                                ctx.fillText("UNAVAIL.", cw*17.5, ch*16+(ch*i));
+                            }
+                        } else if (name == "SHIELD") {
+                            if (ship.shield) {
+                                ctx.fillText("UNAVAIL.", cw*17.5, ch*16+(ch*i));
+                            } else {
+                                // only show price for shield
+                                ctx.fillText(getUpgdCost(name,i), cw*18.25, ch*16+(ch*i)); 
                             }
                         } else {
                             // curr upgrade level
-                            ctx.fillText(ship.upgrades[l.locationUpgrades[i]], c.width/20*17.5, c.height/20*16+(c.height/20*i));
+                            ctx.fillText(ship.upgrades[l.locationUpgrades[i]], cw*17.5, ch*16+(ch*i));
                             // upgrade price
-                            let lev = ship.upgrades[depot.locationUpgrades[i]];
-                            ctx.fillText((lev * lev * 100)+200, c.width/20*18.25, c.height/20*16+(c.height/20*i));
+                            ctx.fillText(getUpgdCost(name,i), cw*18.25, ch*16+(ch*i));
                         }
-                        
                     }
                 } else if (l.type == 'fuel') {
-                    ctx.fillText("FUEL PRICE: " + l.fuelPrice, c.width/20*11, c.height/20*16);
+                    ctx.fillText("FUEL PRICE: " + l.fuelPrice, cw*11, ch*16);
                 } else if (l.type == 'warp') {
-                    ctx.fillText(constellationNames[l.warpDestinations[0]], c.width/20*14, c.height/20*16);
-                    ctx.fillText(constellationNames[l.warpDestinations[1]], c.width/20*14, c.height/20*17);
+                    ctx.fillText(constellationNames[l.warpDestinations[0]], cw*14, ch*16);
+                    ctx.fillText(constellationNames[l.warpDestinations[1]], cw*14, ch*17);
                 } else if (l.type == 'boss') {
-                    ctx.fillText("COMPLETED: ", c.width/20*3, c.height/20*19);
-                    ctx.fillText(l.bossKilled, c.width/20*6, c.height/20*19);
+                    ctx.fillText("COMPLETED: ", cw*3, ch*19);
+                    ctx.fillText(l.bossKilled, cw*6, ch*19);
                 }
             } else if (l.type == 'boss') {
-                    ctx.fillText("COMPLETED: ", c.width/20*3, c.height/20*19);
-                    ctx.fillText(l.bossKilled, c.width/20*6, c.height/20*19);
+                    ctx.fillText("COMPLETED: ", cw*3, ch*19);
+                    ctx.fillText(l.bossKilled, cw*6, ch*19);
             } else {
                 if (l.type != 'boss') {
-                    ctx.fillText("???", c.width/20*13.5, c.height/20*16);
+                    ctx.fillText("???", cw*13.5, ch*16);
                 }
             };
 
             // selection rect
             ctx.strokeStyle = '#FF0000';
             ctx.lineWidth = defaultLineWidth + 2;
-            ctx.strokeRect((c.width/20*l.x)-(c.width/20*0.2), (c.height/20*l.y)-(c.height/20*0.3), (c.width/20*0.4),  (c.height/20*0.6));
+            ctx.strokeRect((cw*l.x)-(cw*0.2), (ch*l.y)-(ch*0.3), (cw*0.4),  (ch*0.6));
             ctx.lineWidth = defaultLineWidth;
         }
         if (curMapLoc == ind) {
             // you are here marker
             ctx.font = scaleFont(0.013, "Hyperspace");
             ctx.fillStyle = '#00FFFF';
-            ctx.fillText("You are here", (c.width/20*l.x)-(c.width/20*1), (c.height/20*l.y)-(c.height/20*0.5));
+            ctx.fillText("You are here", (cw*l.x)-(cw*1), (ch*l.y)-(ch*0.5));
             ctx.font = scaleFont(0.018, "Hyperspace");
         }
     });
 
-    // alt map control scheme visual info
+    // control scheme visual info
     if (ship.mapDirHints) {
         const col = ['#cfdd09','#dd2c09','#09badd','#dd09b6'];
         let b = mapLocations[constellation][curMapSel];
@@ -548,7 +557,7 @@ function drawMap() {
             ctx.save();
 
             const cl = new Path2D();
-            cl.rect(c.width/20*1, c.height/20*2.5, c.width/20*18, c.height/20*12.5);
+            cl.rect(cw*1, ch*2.5, cw*18, ch*12.5);
             ctx.clip(cl);
 
             // dash out effect
@@ -567,14 +576,14 @@ function drawMap() {
                 // start angle
                 let s = calculateNewPoint(b.x, b.y, q[i] - ship.mapDirOff, 9999); 
                 let path = new Path2D();
-                path.moveTo(c.width/20*s.x, c.height/20*s.y);
-                path.lineTo(c.width/20*b.x, c.height/20*b.y);
+                path.moveTo(cw*s.x, ch*s.y);
+                path.lineTo(cw*b.x, ch*b.y);
 
                 // finish angle
                 let t = (i == 3) ? q[0] : q[i+1];
                 let f = calculateNewPoint(b.x, b.y, t + ship.mapDirOff, 9999); 
-                path.moveTo(c.width/20*f.x, c.height/20*f.y);
-                path.lineTo(c.width/20*b.x, c.height/20*b.y);
+                path.moveTo(cw*f.x, ch*f.y);
+                path.lineTo(cw*b.x, ch*b.y);
 
                 ctx.stroke(path);
             }
@@ -599,8 +608,8 @@ function drawMap() {
                 ctx.setLineDash([10,30]);
                 let e = mapLocations[constellation][l];
                 let path = new Path2D();
-                path.moveTo((c.width/20*e.x)+xO[i], (c.height/20*e.y)+yO[i]);
-                path.lineTo(c.width/20*b.x, c.height/20*b.y);
+                path.moveTo((cw*e.x)+xO[i], (ch*e.y)+yO[i]);
+                path.lineTo(cw*b.x, ch*b.y);
                 ctx.stroke(path);
             }  
         }
@@ -612,11 +621,11 @@ function drawMap() {
     } else {
         ctx.font = scaleFont(0.05, "Hyperspace");
         ctx.fillStyle = '#FFFFFF';
-        drawStringFX(ctx, "OUT OF FUEL - GAME OVER",c.width/20*3, c.width/20*6, c.width/20 * 0.6);
+        drawStringFX(ctx, "OUT OF FUEL - GAME OVER",cw*3, cw*6, cw * 0.6);
         if (ship.gameOverCounter > 0) {
             ship.gameOverCounter --;
         } else {
-            drawStringFX(ctx, `PRESS KEY TO RESTART`,c.width/20*3.5, c.width/20*8, c.width/20 * 0.7);
+            drawStringFX(ctx, `PRESS KEY TO RESTART`,cw*3.5, cw*8, cw * 0.7);
         }
     }
     
@@ -630,7 +639,7 @@ function drawMap() {
     
         ctx.beginPath();
         //ctx.arc(warper.x, warper.y, 3, 0, 2 * Math.PI);
-        ctx.arc(c.width/20*warper.x, c.height/20*warper.y, c.width/20*0.1, 0, 2 * Math.PI);
+        ctx.arc(cw*warper.x, ch*warper.y, cw*0.1, 0, 2 * Math.PI);
         
         ctx.strokeStyle = warper.color;
         ctx.lineWidth = defaultLineWidth + 2;
@@ -638,7 +647,7 @@ function drawMap() {
         ctx.closePath();
         ctx.lineWidth = defaultLineWidth;
         
-        if (distanceWarper(warper) < c.width/20*0.005) {
+        if (distanceWarper(warper) < cw*0.005) {
             warper = null;
             warping = false;
             mapLocations[constellation][curMapSel].visited = true;
@@ -768,16 +777,35 @@ function drawFuelDepot() {
     ctx.fillText("Fuel", c.width/20*9, c.height/20*12);
 }
 
+function getUpgdCost(type, i, cn = constellation, t = curMapSel) {
+    let cost = 0;
+    if (type == "LZR UPGRADE") {
+        cost = (3000 * ship.lzrLvl) + 200;
+    } else if (type == "SHIELD") {
+        cost = 11000;
+    } else {
+        let lev = ship.upgrades[mapLocations[cn][t].locationUpgrades[i]];
+        cost = (lev * lev * 100) + 200;
+    }
+    if (Number.isNaN(cost)) {
+        alert(`${mapLocations[cn][curMapSel]}, ${mapLocations[cn][curMapSel].locationUpgrades[i]}  cn:${cn}, cost:${cost}, type:${type}, i:${i}`);
+    }
+    return cost;
+}
+
 function drawUpgrade() {
     clearCanvas();
     drawBG();
     drawGauges();
-    let depot = mapLocations[constellation][curMapLoc];
+
+    // boarder
     ctx.font = scaleFont(0.025, "Hyperspace");
     ctx.fillStyle = 'rgb(20, 20, 20)';
     ctx.fillRect(c.width/20*2, c.height/20*2, c.width/20*16, c.height/20*16);
     ctx.strokeStyle = '#ffffff';
     ctx.strokeRect(c.width/20*2, c.height/20*2, c.width/20*16, c.height/20*16);
+
+    // Header and Footer
     ctx.fillStyle = '#FFFFFF';
     ctx.fillText("SHIP UPGRADES", c.width/20*3, c.height/20*3);
     ctx.fillText("LEVEL", c.width/20*10, c.height/20*5.5);
@@ -786,9 +814,10 @@ function drawUpgrade() {
     ctx.fillText("ARROW KEYS SELECT - SPACE TO BUY", c.width/20*5, c.height/20*17.5);
     ctx.fillText("PRESS M TO EXIT", c.width/20*7.8, c.height/20*19.5);
 
-    // list upgrades
-
-    for (let i = 0; i<depot.locationUpgrades.length; i++) {
+    // list each of the location's upgrades
+    let depot = mapLocations[constellation][curMapLoc];
+    for (let i = 0; i < depot.locationUpgrades.length; i++) {
+        // upgrade name
         if (mapLocations[constellation][curMapLoc].menuNum == i) {
             ctx.fillStyle = '#FFFFFF';
             ctx.fillRect(c.width/20*3.3, c.height/20*6.15+(c.height/20*1.2*i), c.width/20*6, c.height/20*1);
@@ -796,35 +825,34 @@ function drawUpgrade() {
         } else {
             ctx.fillStyle = '#FFFFFF';
         }
-        // upgrade name
         ctx.fillText(possibleUpgrades[depot.locationUpgrades[i]], c.width/20*3.5, c.height/20*7+(c.height/20*1.2*i));
         
+        // upgrade level
+        let name = possibleUpgrades[depot.locationUpgrades[i]];
+        let lvlStr = "";
         ctx.fillStyle = '#FFFFFF';
-        if (possibleUpgrades[depot.locationUpgrades[i]] == "SHIELD") {
+        if (name == "SHIELD") {
             if (ship.shield) {
                 ctx.fillStyle = '#f90202';
-                ctx.fillText("MAX", c.width/20*10.5, c.height/20*7+(c.height/20*1.2*i));
+                lvlStr = "MAX";
             } else {
-                ctx.fillText("AVAIL.", c.width/20*10.5, c.height/20*7+(c.height/20*1.2*i));
+                lvlStr = "AVAIL.";
             }
-        } else if (possibleUpgrades[depot.locationUpgrades[i]] == "LZR UPGRADE") {
+        } else if (name == "LZR UPGRADE") {
             if (ship.lzrEquip) {
-                ctx.fillText(ship.lzrLvl, c.width/20*10.5, c.height/20*7+(c.height/20*1.2*i));
+                lvlStr = ship.lzrLvl;
             } else {
                 ctx.fillStyle = '#f90202';
-                ctx.fillText("UNAVAIL.", c.width/20*10.5, c.height/20*7+(c.height/20*1.2*i));
+                lvlStr = "UNAVAIL.";
             }
         } else {
-            // curr upgrade level
-            ctx.fillText(ship.upgrades[depot.locationUpgrades[i]], c.width/20*10.5, c.height/20*7+(c.height/20*1.2*i));
+            lvlStr = ship.upgrades[depot.locationUpgrades[i]];
         }
+        ctx.fillText(lvlStr, c.width/20*10.5, c.height/20*7+(c.height/20*1.2*i));
+        
         // upgrade price 
-        if (possibleUpgrades[depot.locationUpgrades[i]] == "LZR UPGRADE") {
-            ctx.fillText((3000*ship.lzrLvl)+200, c.width/20*14.5, c.height/20*7+(c.height/20*1.2*i));
-        } else {
-            let lev = ship.upgrades[depot.locationUpgrades[i]];
-            ctx.fillText((lev * lev * 100)+200, c.width/20*14.5, c.height/20*7+(c.height/20*1.2*i));
-        }
+        let cost = getUpgdCost(possibleUpgrades[depot.locationUpgrades[i]], i);
+        ctx.fillText(cost, c.width/20*14.5, c.height/20*7+(c.height/20*1.2*i));
     }
 }
 
@@ -905,6 +933,7 @@ function drawWarp() {
                     ctx.lineWidth = defaultLineWidth;
                 }
             }
+            // stagger names down/up
             ctx.font = "18px Hyperspace";
             let off = 14.5;
             if (i % 2 == 0) {
@@ -1003,22 +1032,39 @@ function drawWarp() {
                 ctx.fillStyle = "#0088ff";
                 ctx.fillText(`${constellationNames[loc.warpDestinations[loc.menuNum]]} Upgrades`, c.width/20*12, c.height/20*10);
                 ctx.fillStyle = '#FFFFFF';
-                for (let i = 0; i< l.locationUpgrades.length; i++) {
+
+                for (let i = 0; i < l.locationUpgrades.length; i++) {
                     // upgrade name
-                    ctx.fillText(possibleUpgrades[l.locationUpgrades[i]], c.width/20*12, c.height/20*11+(c.height/20*0.8*i));
-                    // curr upgrade level
-                    ctx.fillText(ship.upgrades[l.locationUpgrades[i]], c.width/20*16, c.height/20*11+(c.height/20*0.8*i));
-                    // upgrade price
-                    let depot = mapLocations[constellation][2];
+                    let name =  possibleUpgrades[l.locationUpgrades[i]];
+                    let warpDest = loc.warpDestinations[loc.menuNum];
+                    ctx.fillText(name, c.width/20*12, c.height/20*11+(c.height/20*0.8*i));
                     
-                    let lev = ship.upgrades[depot.locationUpgrades[i]];
-                    //console.log(depot.locationUpgrades)
-                    ctx.fillText((lev * lev * 100)+200, c.width/20*17, c.height/20*11+(c.height/20*0.8*i));
+                    if (name == "LZR UPGRADE") {
+                        if (ship.lzrEquip) {
+                            // curr upgrade level
+                            ctx.fillText(ship.lzrLvl, c.width/20*16, c.height/20*11+(c.height/20*0.8*i));
+                            // upgrade price // warpDest,2 is always an upgrade location
+                            ctx.fillText(getUpgdCost(name, i, warpDest, 2), c.width/20*17, c.height/20*11+(c.height/20*0.8*i));
+                        } else {
+                            ctx.fillText("UNAVAIL.", c.width/20*16, c.height/20*11+(c.height/20*0.8*i));
+                        }
+                    } else if (name == "SHIELD") {
+                        if (ship.shield) {
+                            ctx.fillText("UNAVAIL.", c.width/20*16, c.height/20*11+(c.height/20*0.8*i));
+                        } else {
+                            // only show price for shield
+                            ctx.fillText(getUpgdCost(name,i, warpDest, 2), c.width/20*17, c.height/20*11+(c.height/20*0.8*i)); 
+                        }
+                    } else {
+                        // curr upgrade level
+                        ctx.fillText(ship.upgrades[l.locationUpgrades[i]], c.width/20*16, c.height/20*11+(c.height/20*0.8*i));
+                        // upgrade price
+                        ctx.fillText(getUpgdCost(name,i, warpDest, 2), c.width/20*17, c.height/20*11+(c.height/20*0.8*i));
+                    }
                 }
             }
 
             ctx.font = scaleFont(0.018, "Hyperspace");
-    
         });
         ctx.strokeStyle = "#ffffff";
 
@@ -1213,7 +1259,7 @@ function drawMobiles() {
                 moveEntity(e);
             }
         } else if (e.type == "worm") {
-            if (asteroids.length < 4) {
+            if (asteroids.length < 2) {
                 asteroids.push(new Asteroid());
             }
             let c1 = e.hbOffset1+(e.hbOffset2/2);
