@@ -277,6 +277,8 @@ class mobile {
             this.acceleration = 0.02;
             this.chasing = false;
             this.senseDist = 200+getRandomInt(200);
+            this.excrete = [];
+            this.excreteDelay = 3;
         }
         
         this.dead = 0;

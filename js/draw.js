@@ -1259,9 +1259,28 @@ function drawMobiles() {
                 moveEntity(e);
             }
         } else if (e.type == "worm") {
+            // swallow effect
+            e.excreteDelay --; 
+            if (e.excreteDelay == 0) {
+                e.excreteDelay = 3;
+                for (let i = 0; i < e.excrete.length; i ++) {
+                    e.excrete[i] ++;
+                    if (e.excrete >= e.tailNumOfSeg - 1) {
+                        console.log(e.excrete, (e.childSegments/e.tailNumOfSeg))
+                        let s = e.childSegments[e.childSegments.length-1];
+                        let m = new mobile(s.x-40,s.y-40,"mine");
+                        m.color = '#ff9d00';
+                        enemies.push(m);
+                        e.excrete = e.excrete.filter(p => !e.excrete.includes(e.excrete[i]));
+                    }
+                }
+            }
+
+            // always have at least two roids when fighting worms
             if (asteroids.length < 2) {
                 asteroids.push(new Asteroid());
             }
+
             let c1 = e.hbOffset1+(e.hbOffset2/2);
             let c2 = ship.hbOffset1+(ship.hbOffset2/2);
             let d = distance2D({x:e.x+c2, y:e.y+c2},{x:ship.x+c1, y:ship.y+c1});
@@ -1274,12 +1293,20 @@ function drawMobiles() {
             }
             moveEntity(e);
     
+            // stroke body segments
             ctx.strokeStyle = '#0062FF';
             for (let i = 0; i < e.childSegments.length-1; i++) {
                 if (i % e.tailSpacing == 0) {
                     let s = e.childSegments;
+                    let rad = 38-Math.max(2, (38/(s.length-1))*i);
+                    // bulge if swallowing something
+                    for (let j = 0; j < e.excrete.length; j++) {
+                        if (e.excrete[j] == i/e.tailSpacing) {
+                            rad = 38-Math.max(2, (38/(s.length-1))*i) + 5;
+                        }
+                    }
                     ctx.beginPath();
-                    ctx.arc(s[i].x, s[i].y, 38-Math.max(2, (38/(s.length-1))*i), 0, 2 * Math.PI);
+                    ctx.arc(s[i].x, s[i].y, rad, 0, 2 * Math.PI);
                     ctx.stroke();
                     ctx.closePath();
                 }
@@ -1313,15 +1340,18 @@ function drawMobiles() {
                 rx = rx - (e.shotJitter/2);
                 let ry = getRandomInt(e.shotJitter);
                 ry = ry - (e.shotJitter/2);
-                //console.log("e ",e, angle(e.x,e.y,ship.x+ship.hbOffset1,ship.y+ship.hbOffset1), e.x + 40, e.y + 40, 5, false)
-                bullets.push(new Bullet(e, angle(
-                    e.x + e.hbOffset2,
-                    e.y + e.hbOffset2,
-                    ship.x + ship.hbOffset2 + rx,
-                    ship.y + ship.hbOffset2 + rx),
-                    e.x + e.hbOffset2,
-                    e.y + e.hbOffset2, 5, false));
-                //console.log(bullets[bullets.length-1])
+                bullets.push(
+                    new Bullet(
+                        e, angle(
+                            e.x + e.hbOffset2,
+                            e.y + e.hbOffset2,
+                            ship.x + ship.hbOffset2 + rx,
+                            ship.y + ship.hbOffset2 + rx
+                        ),
+                        e.x + e.hbOffset2,
+                        e.y + e.hbOffset2, 5, false
+                    )
+                );
                 // improved Enemy accuacy every bullet, 
                 // learning faster with high ship.karma
                 e.timesFired ++;
