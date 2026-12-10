@@ -1522,7 +1522,7 @@ function moveShip() {
                             }
                             // poop mines when eating roids
                             if (e.childSegments.length > 0 && enemies.length < 10) {
-                                e.excrete.push(1);
+                                e.excrete.push(0);
                                 //let s = e.childSegments[e.childSegments.length-1];
                                 //let m = new mobile(s.x-40,s.y-40,"mine");
                                 //m.color = '#ff9d00';

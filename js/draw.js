@@ -1262,11 +1262,11 @@ function drawMobiles() {
             // swallow effect
             e.excreteDelay --; 
             if (e.excreteDelay == 0) {
-                e.excreteDelay = 3;
+                e.excreteDelay = 10;
                 for (let i = 0; i < e.excrete.length; i ++) {
                     e.excrete[i] ++;
-                    if (e.excrete >= e.tailNumOfSeg - 1) {
-                        console.log(e.excrete, (e.childSegments/e.tailNumOfSeg))
+                    if (e.excrete[i] >= e.tailNumOfSeg - 1) {
+                        //console.log(e.excrete, (e.childSegments/e.tailNumOfSeg))
                         let s = e.childSegments[e.childSegments.length-1];
                         let m = new mobile(s.x-40,s.y-40,"mine");
                         m.color = '#ff9d00';
@@ -1294,15 +1294,16 @@ function drawMobiles() {
             moveEntity(e);
     
             // stroke body segments
-            ctx.strokeStyle = '#0062FF';
             for (let i = 0; i < e.childSegments.length-1; i++) {
                 if (i % e.tailSpacing == 0) {
+                    ctx.strokeStyle = '#0062FF';
                     let s = e.childSegments;
                     let rad = 38-Math.max(2, (38/(s.length-1))*i);
                     // bulge if swallowing something
                     for (let j = 0; j < e.excrete.length; j++) {
                         if (e.excrete[j] == i/e.tailSpacing) {
                             rad = 38-Math.max(2, (38/(s.length-1))*i) + 5;
+                            if (debug) {ctx.strokeStyle = '#11ff00';}
                         }
                     }
                     ctx.beginPath();
