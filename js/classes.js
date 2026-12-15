@@ -382,7 +382,7 @@ class MapLocation {
             this.name = 'FUEL DEPOT';
             this.fuelPrice = getRandomInt(6) + 1;
         } else if (type == 'warp') {
-            this.name = 'QUANTIUM JUMP STATION';
+            this.name = 'CYBER JUMP STATION';
             // define available warps for each constilation
             let availWarpArray = [1,11, 0,2, 1,3, 2,4, 3,5, 4,6, 5,7, 6,8, 7,9, 8,10, 9,11, 10,0];
             this.warpDestinations.push(availWarpArray[constNumber*2]);

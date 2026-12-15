@@ -864,7 +864,7 @@ function archColor(l) {
     } else {
         ctx.strokeStyle = "#646363";
     }
-    if (l.name == "QUANTIUM JUMP STATION") {
+    if (l.name == "CYBER JUMP STATION") {
         if (l.visited) {
             ctx.lineWidth = defaultLineWidth + 2;
             ctx.strokeStyle = "#fc0303"//l.color;
