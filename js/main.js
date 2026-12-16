@@ -1304,6 +1304,10 @@ function doUpgrade(sel, lvl) {
         case 6:
             // collection distance
             ship.collectDistance += 50;
+            // try faster collection
+            if (ship.collectDelay > 0) {
+                ship.collectDelay = 0;
+            }
             break;
         case 7:
             // ship deceleration
