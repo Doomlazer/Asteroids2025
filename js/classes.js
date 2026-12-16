@@ -405,7 +405,7 @@ class Resource {
         this.hbOffset2 = 0;
         this.collectDelay = collectDelay;
         this.speed = 0.1 //getRandomInt(100)/500;
-        this.maxSpeed = 2;
+        this.maxSpeed = 3;
         this.rot = getRandomInt(360);
         if (rad == -1) {
             this.radius = Math.floor(getRandomInt(5 * (karma/2)) + 1);
