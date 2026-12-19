@@ -51,7 +51,7 @@ Controls:
 
 "SpaceBar" - fire/accept
 
-"m" - back/exit
+"m" - map/back/exit
 
 
 Fuel consuption is based on weight carried. Your ship consumes no fuel unless there are resources in the storage hold. More mass, greater fuel consumption. Running out of fuel is an automatic game over.
