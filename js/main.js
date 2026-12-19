@@ -932,7 +932,7 @@ function kDown(e) {
                 }
             }
         }
-        if (e.key == 'm') {
+        if (e.key == 'm' || e.key == 'M') {
             stage = 2;
         }
     } else if (stage == 4) {
@@ -949,7 +949,7 @@ function kDown(e) {
                 }
             }
         }
-        if (e.key == 'm') {
+        if (e.key == 'm' || e.key == 'M') {
             stage = 2;
         }
     } else if (stage == 6) {
@@ -998,7 +998,7 @@ function kDown(e) {
             }
         }
 
-        if (e.key == 'm') {
+        if (e.key == 'm' || e.key == 'M') {
             stage = 2;
         }
     } else if (stage == 7) {
@@ -1027,7 +1027,7 @@ function kDown(e) {
                 constellation = mapLocations[constellation][curMapLoc].warpDestinations[mapLocations[constellation][curMapLoc].menuNum];
                 warping = true;
             }
-            if (e.key == 'm') {
+            if (e.key == 'm' || e.key == 'M') {
                 stage = 2;
             }
         } else {
@@ -1051,7 +1051,7 @@ function kDown(e) {
             if (e.key == 'ArrowUp') {up = true;}
             if (e.key == 'ArrowDown') {down = true;}
             // go to map
-            if (e.key == 'm') {stage = 2; mapReminder = false;}
+            if (e.key == 'm' || e.key == 'M') {stage = 2; mapReminder = false;}
             // change flight model
             if (e.key == 'f') {
                 ship.flightModel == 0 ? ship.flightModel = 1 : ship.flightModel = 0;

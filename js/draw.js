@@ -102,7 +102,7 @@ function drawTitle() {
 
     ctx.font = scaleFont(0.03, "Hyperspace"); //"25px Hyperspace";
     ctx.fillStyle = '#FFFFFF';
-    ctx.fillText("ARROW KEYS MOVE, SPACE KEY FIRE", c.width/20*4, c.height/20*16.5);
+    ctx.fillText("ARROW KEYS MOVE - 'M' FOR MAP - SPACE KEY FIRE", c.width/20*1.5, c.height/20*16.5);
 
     ctx.font = scaleFont(0.05, "Hyperspace"); //"40px Hyperspace";
     ctx.fillStyle = '#FFFFFF';
@@ -114,7 +114,6 @@ function drawStage1() {
     drawBG();
 
     // check if boss area and if bosses killed
-    console.log()
     if (
         mapLocations[constellation][curMapLoc].type == 'boss' &&
         !mapLocations[constellation][curMapLoc].bossKilled
