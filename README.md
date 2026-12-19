@@ -49,7 +49,7 @@ Controls:
 
 "Left/Right" - rotate
 
-"SpaceBar" - fire/accept
+"SpaceBar"/"Enter" - fire/accept
 
 "m" - map/back/exit
 
