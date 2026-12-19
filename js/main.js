@@ -821,9 +821,8 @@ function kDown(e) {
                 }
                 ship.mapDirAdjustTimer= 300;
             }
-            
             // space to goto map destination
-            if (e.key == ' ') {
+            if (e.key == ' ' || e.key =='Enter') {
                 if (curMapLoc == curMapSel) {
                     if (mapLocations[constellation][curMapLoc].type == 'trade') {
                         stage = 3;
@@ -913,7 +912,7 @@ function kDown(e) {
             ship.storageTotal += n;
         }
 
-        if (e.key == ' ') {
+        if (e.key == ' ' || e.key =='Enter') {
             let loc = mapLocations[constellation][curMapLoc];
             if (loc.buySell == 0) {
                 // sell
@@ -939,7 +938,7 @@ function kDown(e) {
     } else if (stage == 4) {
         // fuel depot controls
         let loc = mapLocations[constellation][curMapLoc];
-        if (e.key == ' ') {
+        if (e.key == ' ' || e.key =='Enter') {
             for (let i = 0; i < (ship.upgrades[0]+1)*3; i++) { // speed up pumping on larger tanks
                 if (ship.fuelTotal < ship.maxFuel && ship.money > loc.fuelPrice) {
                     ship.money -= loc.fuelPrice;
@@ -968,7 +967,7 @@ function kDown(e) {
             }
         }
 
-        if (e.key == ' ') {
+        if (e.key == ' ' || e.key =='Enter') {
             // buy the selected upgrade
             let mNum = mapLocations[constellation][curMapLoc].menuNum;
             let loc = mapLocations[constellation][curMapLoc];
@@ -1024,7 +1023,7 @@ function kDown(e) {
                 }
             }
             //console.log(mapLocations[constellation][curMapLoc].menuNum)
-            if (e.key == ' ') {
+            if (e.key == ' ' || e.key =='Enter') {
                 constellation = mapLocations[constellation][curMapLoc].warpDestinations[mapLocations[constellation][curMapLoc].menuNum];
                 warping = true;
             }
@@ -1038,7 +1037,7 @@ function kDown(e) {
         // STAGE 1 asteroid field
         if (!ship.dead) {
             // default controls 
-            if (e.key == ' ') {
+            if (e.key == ' ' || e.key =='Enter') {
                 spaceBar = true;
                 // bullet firing feels unresponsive, this tried to address that
                 /*if (bullets.length < ship.maxBullets && ship.bulletTimer < 1) {
@@ -1265,7 +1264,7 @@ function kDown(e) {
 }
 
 function kUp(e) {
-    if (e.key == ' ') {spaceBar = false;}
+    if (e.key == ' ' || e.key =='Enter') {spaceBar = false;}
     if (e.key == 'ArrowLeft') {left = false;}
 	if (e.key == 'ArrowRight') {right = false;}
     if (e.key == 'ArrowUp') {up = false;}
