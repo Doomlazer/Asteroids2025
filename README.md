@@ -58,4 +58,4 @@ Fuel consuption is based on weight carried. Your ship consumes no fuel unless th
 
 Note: The current audio system glitches out on Safari causing slow down. Use Chromium browsers until I can resolve that issue. USB Controller will ask to define inputs each reload for the time being.
 
-All in-game music is streamed from [Archive.org links](https://github.com/Doomlazer/Asteroids2025/blob/f4462fec6cda17d0f097b00c5f313d420906c4c5/js/main.js#L1492). No ownership implied.
+All in-game music is streamed from [Archive.org links](https://github.com/Doomlazer/Asteroids2025/blob/0ffac4068fcf863c7934177c7682d0965a93236e/js/main.js#L1828). No ownership implied.
