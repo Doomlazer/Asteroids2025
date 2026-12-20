@@ -3,6 +3,31 @@
 // *************
 
 function draw() {
+    if (ship.shakeOn) {
+        let x = plusMinus(Math.min(30,ship.shake));
+        let y = plusMinus(Math.min(30,ship.shake));
+        if (ship.shake > 0) {
+            ship.shake --;
+        } else if (ship.shakeX != 0 || ship.shakeY != 0) {
+            ctx.translate(-ship.shakeX,-ship.shakeY);
+            ship.shakeX = 0;
+            ship.shakeY = 0;
+        }
+        if (Math.abs(ship.shakeX + x) > ship.shakeMax) {
+            x = 0 - x;
+        }
+        if (Math.abs(ship.shakeY + y) > ship.shakeMax) {
+            y = 0 - y;
+        }
+        ship.shakeX += x;
+        ship.shakeY += y;
+        ctx.translate(x,y);
+    } else if (ship.shakeX != 0 || ship.shakeY != 0) {
+        ctx.translate(-ship.shakeX,-ship.shakeY);
+        ship.shakeX = 0;
+        ship.shakeY = 0;
+    }
+    
     ctx.lineWidth = defaultLineWidth;
     sctx.lineWidth = defaultLineWidth;
     actx.lineWidth = defaultLineWidth;
@@ -1197,6 +1222,7 @@ function drawAsteroids() {
                 if (e.lzrCool <= 0) {
                     let dam = getRandomInt(ship.lzrLvl*(ship.baseDamage/2))+3;
                     e.health -= dam;
+                    ship.shake = dam/10;
                     damageNumbers.push(new DamageNumber(dam, e.x+e.hbOffset1+(e.hbOffset2/2), e.y+e.hbOffset1+(e.hbOffset2/2)));
                     e.lzrCool = 25;
                     //console.log(e.health)

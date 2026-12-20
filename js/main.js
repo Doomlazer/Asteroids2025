@@ -316,6 +316,7 @@ function step(timeStamp) {
                             speak("Shield depleted");
                         } else {
                             setAudioSource(4);
+                            ship.shake = Math.min(50,ship.fuelTotal/4);
                             ship.dead = true;
                             ship.deadCounter = 120;
                             ship.speed = 0;
@@ -366,6 +367,7 @@ function step(timeStamp) {
                                     deadEnemies.push(e);
                                     setAudioSource(6);
                                     ship.money += 50;
+                                    ship.shake = 10;
                                 } else if (e.type == 'worm') {
                                     setAudioSource(6);
                                     // remove last segement
@@ -390,11 +392,13 @@ function step(timeStamp) {
                                         e.tailNumOfSeg --;
                                     } else {
                                         deadEnemies.push(e);
+                                        ship.shake = 30;
                                         ship.money += 3000;
                                     } 
                                 } else {
                                     // updated missions
                                     killEnemyShip(e);
+                                    ship.shake = 10;
                                 }
                                 enemies = enemies.filter(e => !deadEnemies.includes(e));
                                 deadEnemies = [];
@@ -416,6 +420,7 @@ function step(timeStamp) {
                             ship.comboDamage += 1;
                             if (ship.comboDamage > 10) {ship.comboDamage = 10}
                             //console.log("combo: " + ship.comboDamage);
+                            ship.shake = damage/4;
                             score += 5;
                         }
                         if (roid.health < 0) {
@@ -791,6 +796,8 @@ function kDown(e) {
         // title controls
         if (e.key == 'r') {
             location.reload();
+        } else if (e.key == 'm' || e.key == 'M') {
+            stage = 2;
         } else {
             stage ++;
         }
@@ -1154,6 +1161,21 @@ function kDown(e) {
             document.exitFullscreen();
         }
     }
+    if (e.key == 'g') {
+        if (ship.shakeOn) {
+            ship.shakeOn = false;
+            ship.shake = 1;
+            speak("Screen shake is off",false)
+            msgTimer = 300;
+            msgTimerMsg = "Screen shake is off";
+        } else {
+            ship.shakeOn = true;
+            ship.shake = 20;
+            speak("Screen shake is on", false)
+            msgTimer = 300;
+            msgTimerMsg = "Screen shake is on";
+        }
+    }
     // toggle sfx
     if (e.key == 's') {
         if (audioEnabled) {
@@ -1438,10 +1460,12 @@ function moveShip() {
                 if (!roid.large && ship.shield) {
                     // survive collision with small roids at expense of shield
                     ship.shield = false;
+                    ship.shake = 9;
                     roid.health = 0;
                     killRoid(roid);
                 }  else {
                     setAudioSource(3);
+                    ship.shake = Math.min(50,ship.fuelTotal/4);
                     ship.dead = true;
                     ship.deadCounter = 120;
                     ship.speed = 0;
@@ -1530,6 +1554,7 @@ function moveShip() {
                                 //let m = new mobile(s.x-40,s.y-40,"mine");
                                 //m.color = '#ff9d00';
                                 //enemies.push(m);
+                                ship.shake = 5;
                             }
                             for (let i = 0; i < dr; i++) {
                                 let deb = new Debri(roid.x+c1, roid.y+c1, "none");
@@ -1586,15 +1611,18 @@ function moveShip() {
                     if (roid.large && roid2.large) {
                         killRoid(roid);
                         killRoid(roid2);
+                        ship.shake = 10;
                         roid.health = 0;
                         roid2.health = 0;
                     } else {
                         if (!roid.large) {
                             killRoid(roid);
+                            ship.shake = 2;
                             roid.health = 0;
                         }
                         if (!roid2.large) {
                             killRoid(roid2);
+                            ship.shake = 2;
                             roid2.health = 0;
                         }
                     }

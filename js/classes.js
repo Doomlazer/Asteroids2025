@@ -162,7 +162,11 @@ class Ship {
         this.velY = 0;
         this.drag = 0.995; // 1 = frictionless
         this.drawBG = true;
-
+        this.shakeX = 0;
+        this.shakeY = 0;
+        this.shakeMax = 20;
+        this.shake = 0;
+        this.shakeOn = true;
     }
 }
 
