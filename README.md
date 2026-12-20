@@ -23,36 +23,11 @@ Other stuff to explore
 
 Controls:
 
+View full controls in game by holding "/" key or typing "?" to toggle contol help.
+
 "r" - reroll init stats on title screen (reload window)
 
-"[ / ]" = change default line width
-
-"w / e" = cycle available missions
-
-", / ." = sell / buy all
-
-"< / >" = sell / buy half
-
-"a" - skip to random song
-
-"s" = toggle mute sound
-
-"S" - toggle mute sfx and speech, but keep bgm
-
-"q" - toggle backgrounds
-
-"r / t" - adjust ship rotation speed
-
 "y / u" - Dec/Inc the directional priority angle for map movement. Note: when adjusting this setting on the map screen, color coded guide lines will briefly display the directional angles. If no location is found within this angle for a given direction, it falls back to the closest location within 180 degrees.
-
-"UpArrow" - accelerate
-
-"Left/Right" - rotate
-
-"SpaceBar"/"Enter" - fire/accept
-
-"m" - map/back/exit
-
 
 Fuel consuption is based on weight carried. Your ship consumes no fuel unless there are resources in the storage hold. More mass, greater fuel consumption. Running out of fuel is an automatic game over.
 

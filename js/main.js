@@ -115,25 +115,26 @@ let configPrevStage = 0;
 let missions = [];
 let voices;
 let titleI = -25;
-let help = `Controls:
-
-"r" - reroll init stats on title screen
-
-"[ / ]" = change default line width
-
-"w / e" = cycle available missions
-
-", / ." = sell / buy all
-
-"< / >" = sell / buy half
-
-"a" - skip to random song
-
-"s" = toggle mute sound
-
-"S" - toggle mute sfx and speech, play bgm
-
-"+" - debug`;
+let help = [
+    'Controls:', 
+    '\"Up Arrow\" = accelerate',
+    '\"Left / Right\" = rotate',
+    '\"SpaceBar / Enter\" = fire / accept',
+    '\"m\" = map / back / exit',
+    '\"x\" = dump all cargo',
+    '\"r / t\" = adjust ship rotation speed',
+    '\"w / e\" = cycle available local missions',
+    '(COMMA / PERIOD) = sell / buy all',
+    '\"< / >\" = sell / buy half',
+    '\"a\" = next random song',
+    '\"s\" (lowercase) = toggle mute sound',
+    '\"S\" (uppercase) = toggle mute sfx and speech, keep bgm',
+    '\"q\" = toggle backgrounds',
+    '\"y / u\" = Dec / Inc MAP directional priority angle',
+    '\"[ / ]\" = change default line width',
+    '\"f\" = toggle fullscreen',
+    '\"g\" = toggle screenshake'
+];
 
 
 
@@ -184,6 +185,9 @@ function step(timeStamp) {
         
         // set ship.shield price with (x * x * 100)+200
         ship.upgrades[10] = 3; // x
+
+        // test talker
+        ship.talker = new Talker();
     }
     const elapsed = timeStamp - start;
 
@@ -790,6 +794,7 @@ function kDown(e) {
             location.reload();
         }
     }
+    ship.showHelp = false;
 
     // intro screen
     if (stage == 0) {
@@ -1140,11 +1145,8 @@ function kDown(e) {
             msgTimerMsg = `Mission ${ship.curMission+1} of ${missions.length}`;
         }
     }
-    if (e.key == "/") {
-        setAudioSource(7)
-        ctx.fillStyle = "#FF0000";
-        ctx.font = scaleFont(0.2, "Hyperspace");
-        ctx.fillText(help, 10,10)
+    if (e.key == "/" || e.key == "?") {
+        ship.showHelp = true;
     }
     if (e.key == '+') {
         if (debug) {
@@ -1291,6 +1293,7 @@ function kUp(e) {
 	if (e.key == 'ArrowRight') {right = false;}
     if (e.key == 'ArrowUp') {up = false;}
 	if (e.key == 'ArrowDown') {down = false;}
+    if (e.key == "/") {ship.showHelp = false;}
 }
 
 function doUpgrade(sel, lvl) {

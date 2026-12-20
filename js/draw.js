@@ -71,6 +71,22 @@ function draw() {
         }
     
     }
+
+    if (ship.showHelp) {
+        ctx.font = scaleFont(0.02, "Hyperspace");
+        ctx.fillStyle = '#000000';
+        let bw = c.width/8;
+        let bh = c.height/22;
+        ctx.fillRect(bw, bh, bw*6, bh*(help.length*1.1));
+        ctx.strokeStyle = '#FFFFFF';
+        ctx.strokeRect(bw, bh, bw*6, bh*(help.length*1.1));
+        ctx.fillStyle = '#BBBBBB';
+        ctx.fillText(help[0], bw*1.2, bh*2.2);
+        for (let i = 1; i < help.length; i++) {
+            ctx.fillStyle = '#FFFFFF';
+            ctx.fillText(help[i], bw*1.4, (bh*2.2) + (i * (bh*1.05)));
+        }
+    }
     /*/ center guide lines
     ctx.strokeStyle = "#00FF00";
     ctx.beginPath();
@@ -127,7 +143,7 @@ function drawTitle() {
 
     ctx.font = scaleFont(0.03, "Hyperspace"); //"25px Hyperspace";
     ctx.fillStyle = '#FFFFFF';
-    ctx.fillText("ARROW KEYS MOVE - 'M' FOR MAP - SPACE KEY FIRE", c.width/20*1.5, c.height/20*16.5);
+    ctx.fillText("ARROW KEYS MOVE - ? FOR HELP - SPACE KEY FIRE", c.width/20*1.5, c.height/20*16.5);
 
     ctx.font = scaleFont(0.05, "Hyperspace"); //"40px Hyperspace";
     ctx.fillStyle = '#FFFFFF';

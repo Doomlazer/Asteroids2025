@@ -1,3 +1,15 @@
+class Talker {
+    constructor(size = 10) {
+        this.type = "talker";
+        this.x = getWidth()/2;
+        this.y = getHeight()/2;
+        this.bustPath = new Path2D();
+        this.bustPath.moveTo(0*size, -10*size);
+        this.bustPath.lineTo(10*size, 10*size);
+        this.bustPath.quadraticCurveTo(150, 10, 280, 100)
+    }
+}
+
 
 class Mission {
     constructor(t = -1,c = -1,s = -1) {
@@ -167,6 +179,8 @@ class Ship {
         this.shakeMax = 20;
         this.shake = 0;
         this.shakeOn = true;
+        this.showHelp = false;
+        this.talker;
     }
 }
 
